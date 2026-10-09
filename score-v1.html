@@ -1,0 +1,555 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>信任遊戲積分表 v1</title>
+<style>body{font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#f6f4ef;color:#222;margin:0;line-height:1.7}
+main{max-width:900px;margin:0 auto;padding:16px}h1{font-size:24px;color:#2f6b4f}h2{font-size:20px;color:#2f6b4f;border-bottom:2px solid #cfe0d6;padding-bottom:4px;margin-top:32px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff;display:block;overflow-x:auto}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}th{background:#e8f1ec}
+blockquote{background:#fff8e6;border-left:4px solid #e0b84d;margin:12px 0;padding:8px 12px}code{background:#eee;padding:1px 4px;border-radius:4px}</style></head>
+<body><main><h1>信任遊戲｜積分表設計 v1（草案）</h1>
+<blockquote>
+<p>2026-10-04 台灣時間 16:30，軍師（Opus 5.5）依教練 10/03～10/04 四批問答設計。
+依據：《教練原話逐字報告書》26 則（https://event.bymyway.com/curated/game-1004/ ）＋題庫檔 <code>2026-10-03_百人同行_遊戲化設計_八角框架對談題庫.md</code> 第四～十節。
+所有數字都是<strong>草案</strong>，等教練看過、再用真實資料試算後調整。</p>
+</blockquote>
+<blockquote><p>📌 <strong>2026-10-04 21:15 更新</strong>：職務每屆加分、金質獎章（一金～六金）、綠燈 7 級稱號，改以<a href="detector-plan.html">《信任裝備探測器方案 v2》</a>為準。</p></blockquote>
+<blockquote><p>📌 <strong>2026-10-05 已有 <a href="score-v2.html">積分表 v2</a></strong>：併入職務四級、金質累加制、綠燈 7 級、DnA 堆疊、連續月，並列出還要新增的資料欄位與第一次真實資料試算。以 v2 為準，本頁留作歷史。</p></blockquote>
+<hr />
+<h2>〇、先講結論（一頁看懂）</h2>
+<ol>
+<li><strong>遊戲名稱與畫面不出現 BNI</strong>（教練 10/04 16:26）：對還不是會員的人來說，這就是一場「<strong>信任的遊戲</strong>」。BNI 分會＝遊戲裡的「<strong>玩家俱樂部</strong>」。</li>
+<li><strong>贏＝信任</strong>。一個人的信任看三樣東西：</li>
+<li><strong>信任分</strong>：每做一件建立信任的事就加分，每月結算一次、也永久累積（歷史足跡）。</li>
+<li><strong>稱號</strong>：17 條並行的路，每條各有第幾級、各有第一名（雨露均霑）。</li>
+<li><strong>裝備</strong>：別人為你做的<strong>見證</strong>，加上金質獎章、綠燈、職務、年資、創始會員標記。</li>
+<li><strong>最高榮譽＝導師席</strong>，五級：引路人導師 → 導航員導師 → 典範級導師 → 宗師級導師 → 泰斗級導師。</li>
+<li><strong>防刷分照 BNI 原生做法</strong>：每一類行為每月有上限＋領導團隊審核；一對一、見證要雙方確認。</li>
+<li><strong>新人追得上</strong>：年資每年只加 10 分，比一個月的培訓上限還少；扎實的新人在<strong>月榜、年榜</strong>第一個月就能贏過老會員。</li>
+</ol>
+<hr />
+<h2>一、整體架構：信任三階段</h2>
+<p>借用「先被看見、再被相信、才被引薦」的信任順序（BNI 創辦人 Misner 的 VCP 概念，對外不提出處），整個遊戲分三大階段，每階段 10 級，共 30 級：</p>
+<table>
+<thead>
+<tr>
+<th>階段</th>
+<th>意義</th>
+<th>累積信任分</th>
+<th>每級門檻（越往上越陡，前幾級很快升）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一、<strong>被看見</strong></td>
+<td>大家認識你、知道你做什麼</td>
+<td>0～299</td>
+<td>0／10／25／45／70／100／140／185／235／270</td>
+</tr>
+<tr>
+<td>二、<strong>被相信</strong></td>
+<td>大家相信你的專業與為人</td>
+<td>300～1,499</td>
+<td>300／380／470／570／680／800／930／1,070／1,220／1,370</td>
+</tr>
+<tr>
+<td>三、<strong>被引薦</strong></td>
+<td>大家放心把生意交給你</td>
+<td>1,500 以上</td>
+<td>1,500／1,800／2,150／2,550／3,000／3,500／4,100／4,800／5,600／6,500</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>前幾級很快升：新人第一週做完三件事（見第五節）就有 20 分左右，直接升到「被看見」第 2 級，第一週就有成就感。</li>
+<li><strong>天花板</strong>：友好夥伴（非會員）最高到「<strong>被相信</strong>」第 10 級；第三階段「被引薦」只開放給玩家俱樂部成員（教練 E3：想解鎖就加入俱樂部）。</li>
+</ul>
+<hr />
+<h2>二、信任分怎麼加（每月結算，一律有月上限）</h2>
+<table>
+<thead>
+<tr>
+<th>行為（遊戲說法）</th>
+<th>現實行為</th>
+<th>分數</th>
+<th>每月上限</th>
+<th>怎麼驗證</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>報到</strong></td>
+<td>親自出席例會</td>
+<td>+2／週</td>
+<td>10</td>
+<td>分會簽到</td>
+</tr>
+<tr>
+<td>代理出席</td>
+<td>請代理人出席</td>
+<td>+1／週</td>
+<td>（3 次機會照真實規則）</td>
+<td>分會簽到</td>
+</tr>
+<tr>
+<td>遲到</td>
+<td>—</td>
+<td>該週只得 +1；<strong>3 次遲到＝1 次缺席</strong></td>
+<td>—</td>
+<td>分會簽到（<strong>要新增遲到欄位</strong>）</td>
+</tr>
+<tr>
+<td>缺席</td>
+<td>—</td>
+<td><strong>−5</strong>（真實規則：6 個月內第 4 次缺席就失去資格）</td>
+<td>—</td>
+<td>分會簽到</td>
+</tr>
+<tr>
+<td><strong>連續早鳥</strong></td>
+<td>提早到場</td>
+<td>+1／次</td>
+<td>5</td>
+<td>分會簽到（<strong>要新增</strong>）</td>
+</tr>
+<tr>
+<td><strong>技能升級</strong></td>
+<td>培訓</td>
+<td>每場 1～5 分（教練定的分值）</td>
+<td><strong>10</strong>（教練定）</td>
+<td>領導團隊審核</td>
+</tr>
+<tr>
+<td><strong>結盟會談</strong></td>
+<td>一對一／咖啡會議</td>
+<td>+2／場</td>
+<td>10</td>
+<td><strong>雙方都按確認</strong>才算</td>
+</tr>
+<tr>
+<td>放鴿子</td>
+<td>約了沒到</td>
+<td><strong>−5</strong>（教練 10/04：很差勁，要扣信任分）</td>
+<td>—</td>
+<td>被放鴿子的一方回報、對方確認或領導團隊判定</td>
+</tr>
+<tr>
+<td><strong>人脈串聯</strong></td>
+<td>帶來賓</td>
+<td>+3／位</td>
+<td>15</td>
+<td>來賓登記（名片庫 invited_by 已有）</td>
+</tr>
+<tr>
+<td><strong>商機傳遞（給）</strong></td>
+<td>給出引薦</td>
+<td>+3／件</td>
+<td>30</td>
+<td>引薦單</td>
+</tr>
+<tr>
+<td><strong>商機傳遞（收）</strong></td>
+<td>收到引薦</td>
+<td>+2／件</td>
+<td>20</td>
+<td>引薦單</td>
+</tr>
+<tr>
+<td><strong>戰果</strong></td>
+<td>引薦成交金額</td>
+<td>給的人、收的人<strong>都加</strong>：金額分＝5 × log₁₀(金額÷1萬＋1)，四捨五入</td>
+<td>30</td>
+<td>收的人登記感謝金額</td>
+</tr>
+<tr>
+<td><strong>被見證</strong></td>
+<td>有人為你做見證</td>
+<td>+5 × 見證人分量（見第四節）</td>
+<td>20</td>
+<td>見證人本人按確認</td>
+</tr>
+</tbody>
+</table>
+<p><strong>戰果金額為什麼「越大越難加」</strong>：1 萬元≈+2、10 萬≈+5、100 萬＝+10、1,000 萬≈+15、1 億≈+20。這樣做小生意的人每一筆也有分，大生意不會一筆把整個排行榜吃掉；但金額本身一律公開（教練：數據一律公開），大生意在「貴人」「人脈大師」稱號上照樣看得出來。</p>
+<p><strong>一次性加分（不受月上限）</strong></p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>分數</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>創始會員</td>
+<td>+30</td>
+<td>起點就比較高（教練：從零開始走英雄之路的人起點高）；標記<strong>永久保留</strong></td>
+</tr>
+<tr>
+<td>領頭羊</td>
+<td>+50</td>
+<td>兩條路任一：①列滿 200 名單＋<strong>至少 50 場咖啡會議</strong>；②籌備期<strong>推薦 6 人入會</strong>（不限一位）</td>
+</tr>
+<tr>
+<td>伯樂</td>
+<td>+20／位</td>
+<td>帶來的來賓正式入會</td>
+</tr>
+<tr>
+<td>職務</td>
+<td>幹部 +10／屆、領導團隊 +20／屆（一屆半年）</td>
+<td>連續職務另有稱號</td>
+</tr>
+<tr>
+<td>DnA 團隊</td>
+<td>+30／屆</td>
+<td>助理大使、大使、董事顧問；全台約 2%，非常稀缺</td>
+</tr>
+<tr>
+<td>金質獎章</td>
+<td>+30／次</td>
+<td></td>
+</tr>
+<tr>
+<td>年資</td>
+<td>+10／年</td>
+<td><strong>刻意壓低</strong>：十年年資＝100 分，比扎實一年的培訓分（120）還少</td>
+</tr>
+</tbody>
+</table>
+<p><strong>每月最多大約 150 分</strong>（各項上限加總），再怎麼刷也到頂。</p>
+<hr />
+<h2>三、稱號：17 條並行的路（一人可同時拿多個）</h2>
+<p>每條路依「做了幾次」升級，第 1～10 級門檻同樣越往上越陡；每條路每月、每年各有第一名。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>稱號</th>
+<th>靠什麼升級</th>
+<th>說明欄（教練 10/04：好名詞放說明）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>完美出席</strong></td>
+<td>零缺席連續週數（代理算出席），每 50 週一階</td>
+<td>風雨無阻</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>御駕親征</strong></td>
+<td>完全沒用代理人的連續週數，每 50 週一階</td>
+<td>親自到場，從不假手他人</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>累計出席</strong></td>
+<td>累計出席週數，每 50 週一階</td>
+<td>像年輪一樣，凡走過必留下痕跡</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>連續早鳥</strong></td>
+<td>連續早鳥次數（10／25／50／100…）</td>
+<td>天亮前就到的晨星</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>連續職務</strong></td>
+<td>連續擔任職務屆數（2／3／4…屆）</td>
+<td>撐起分會的棟樑</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>連結大師</strong></td>
+<td>給出引薦件數</td>
+<td>原 BNI「最多引薦」</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>嚮導</strong></td>
+<td>帶來賓人數</td>
+<td>原「最多來賓」</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>結盟大師</strong></td>
+<td>一對一場數</td>
+<td>原「最多一對一」</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>修煉大師</strong></td>
+<td>培訓累計分</td>
+<td>原「最多培訓」</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>貴人</strong></td>
+<td>給出引薦的累計成交金額</td>
+<td>原「最高引薦金額」</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>人脈大師</strong></td>
+<td>收到引薦件數</td>
+<td>被信任的證明</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>見證大師</strong></td>
+<td>為你做見證的人數</td>
+<td>裝備最多的人</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>伯樂</strong></td>
+<td>帶來的來賓入會人數</td>
+<td>識人之明</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>開拓者</strong></td>
+<td>創始會員＋籌備期名單與咖啡會議</td>
+<td>從零到有</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>領頭羊</strong></td>
+<td>達成領頭羊兩條路之一</td>
+<td>籌備期的勇者</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>盟主</strong></td>
+<td>帶領的團隊（Power Team 等）升級次數</td>
+<td>組團一起升級</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>神準</strong></td>
+<td>籌備期名單轉換率（入會人數÷名單人數）</td>
+<td>名單多的看「開拓者」，轉換率高的看「神準」，兩種都表揚</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>四、裝備＝見證（不叫「背書」，沒壓力）</h2>
+<ul>
+<li><strong>誰能見證</strong>：俱樂部成員、友好夥伴都可以；在業界有名譽、口碑、聲望的人尤其好。</li>
+<li><strong>分量</strong>：見證人自己的信任階段越高，分量越重——被看見 ×1、被相信 ×1.5、被引薦 ×2。<strong>這個倍數只在計分裡，不顯示在畫面上</strong>；畫面只顯示「誰為你見證」的名字和他的足跡（教練：不能讓人覺得在分三六九等）。</li>
+<li><strong>防刷</strong>：同一人對同一人一生只算一次；見證人要本人按確認；每月見證加分上限 20。</li>
+<li><strong>其他裝備</strong>（顯示在名字旁）：綠燈、金質獎章、職務、DnA、年資（滿 5 年、10 年外觀不同）、創始會員（永久）。</li>
+</ul>
+<hr />
+<h2>五、新人第一週：三個任務燈（教練 10/04）</h2>
+<table>
+<thead>
+<tr>
+<th>任務</th>
+<th>分數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 宣誓典禮邀親友、廠商來觀禮</td>
+<td>報到 +2，每位來賓 +3</td>
+</tr>
+<tr>
+<td>② 當天給出一筆引薦</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>③ 當週報名一場培訓</td>
+<td>培訓分 1～5</td>
+</tr>
+</tbody>
+</table>
+<p>畫面上新人第一週會看到三個燈，做完一件亮一個，三燈全亮＝第一週拿綠燈。帶 3 位來賓的新人，第一週就有約 20 分，升到「被看見」第 2 級。</p>
+<hr />
+<h2>六、團隊分（Power Team 等小隊）</h2>
+<ul>
+<li><strong>團隊分＝隊員當月信任分的平均</strong>（用平均不用加總，小隊也公平）＋<strong>隊內互相引薦每件 +2</strong>（鼓勵隊內合作）。</li>
+<li>團隊每升一級，全隊隊員的「盟主」路線（隊長）與團隊徽章一起亮。</li>
+</ul>
+<hr />
+<h2>七、導師席（最高榮譽，不是誰都能當）</h2>
+<p>四個指標<strong>全部達標</strong>才升級，缺一不可；系統自動亮燈，領導團隊確認。</p>
+<table>
+<thead>
+<tr>
+<th>級</th>
+<th>名稱</th>
+<th>① 榮譽稱號累計</th>
+<th>② 年資</th>
+<th>③ 輔導新人</th>
+<th>④ 被輔導者成為綠燈的比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>引路人導師</strong></td>
+<td>3 個</td>
+<td>1 年</td>
+<td>1 位</td>
+<td>有 1 位成綠燈</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>導航員導師</strong></td>
+<td>6 個</td>
+<td>2 年</td>
+<td>3 位</td>
+<td>過半</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>典範級導師</strong>（導師典範）</td>
+<td>10 個</td>
+<td>3 年</td>
+<td>6 位</td>
+<td>過半，且有 1 位進領導團隊</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>宗師級導師</strong></td>
+<td>15 個</td>
+<td>5 年</td>
+<td>12 位</td>
+<td>七成以上</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>泰斗級導師</strong></td>
+<td>20 個，且有 DnA 資歷</td>
+<td>8 年</td>
+<td>20 位</td>
+<td>八成以上</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>「<strong>學霸型導師</strong>」不當級別，當<strong>特色稱號</strong>：培訓分（修煉大師）最高的導師。</li>
+<li>④看<strong>比例</strong>不看人數：只拉人頭、沒帶起來的人升不上去。</li>
+<li>要 8 級時，在 2～4 級之間各插一級，數字照比例內插。</li>
+</ul>
+<hr />
+<h2>八、試算：新人真的追得上嗎？（一年份）</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>扎實新人（創始會員、第一年）</th>
+<th>老會員（混了五年）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>報到</td>
+<td>50 週 × 2 ＝ 100</td>
+<td>40 週，常遲到 ≈ 60</td>
+</tr>
+<tr>
+<td>連續早鳥</td>
+<td>24</td>
+<td>0</td>
+</tr>
+<tr>
+<td>技能升級</td>
+<td>每月 10 ＝ 120</td>
+<td>每月 3 ＝ 36</td>
+</tr>
+<tr>
+<td>結盟會談</td>
+<td>每月 4 場 ＝ 96</td>
+<td>每月 1 場 ＝ 24</td>
+</tr>
+<tr>
+<td>人脈串聯</td>
+<td>每月 2 位 ＝ 72</td>
+<td>一年 3 位 ＝ 9</td>
+</tr>
+<tr>
+<td>商機傳遞（給／收）</td>
+<td>每月 3／2 件 ＝ 108＋48</td>
+<td>每月 1／1 件 ＝ 36＋24</td>
+</tr>
+<tr>
+<td>戰果</td>
+<td>10 筆 10 萬 ＝ 50（給）</td>
+<td>5 筆 10 萬 ＝ 25</td>
+</tr>
+<tr>
+<td>被見證</td>
+<td>6 人 ＝ 30</td>
+<td>0</td>
+</tr>
+<tr>
+<td>一次性</td>
+<td>創始 30＋領頭羊 50＋職務 10＋金質獎章 30</td>
+<td>—</td>
+</tr>
+<tr>
+<td>年資</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>一年合計</strong></td>
+<td><strong>≈ 778</strong></td>
+<td><strong>≈ 224／年，五年 ≈ 1,120</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>結論</strong>：
+- <strong>月榜、年榜</strong>：扎實新人第一個月就贏過老會員約 3 倍。
+- <strong>永久累積</strong>：扎實一年≈混三年半，第二年就超過混了五年的人。教練說的「一年抵五年」，現在大約做到七成。</p>
+<hr />
+<h2>九、資料從哪來（v1 先做得到的，v2 要補的）</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>現況</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出席、代理、一對一、咖啡、來賓數</td>
+<td>✅ 第一分會戰情表 <code>team01_guests.db</code> 已有欄位（目前 40 人、10 筆，剛上線）</td>
+</tr>
+<tr>
+<td>來賓是誰帶的</td>
+<td>✅ 名片庫 <code>namecards.db</code> guest_visits.invited_by（3,621 筆）</td>
+</tr>
+<tr>
+<td>培訓</td>
+<td>⚠️ 只有簽到與費用，<strong>要建「每場培訓分值表」</strong>（1～5 分，建一次沿用）</td>
+</tr>
+<tr>
+<td>遲到、早鳥</td>
+<td>❌ 要在簽到加欄位</td>
+</tr>
+<tr>
+<td>引薦件數、成交金額</td>
+<td>❌ 只在 BNI 後台；v1 先讓會員自己登記＋領導團隊審核，v2 再看能否匯入</td>
+</tr>
+<tr>
+<td>見證、雙方確認、放鴿子</td>
+<td>❌ 新功能，要做按鈕</td>
+</tr>
+<tr>
+<td>職務、獎章、DnA、年資</td>
+<td>⚠️ 年資可由入會日算；其他要人工建一次</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>十、要教練拍板的三件事（其餘照本版走）</h2>
+<blockquote><p>✅ <strong>教練 2026-10-04 20:01 拍板：「3個都OK」</strong>——①排行榜只看近三年、歷史足跡永久可看；②戰果用「越大越難加」算法；③名稱就用「信任遊戲」。</p></blockquote>
+<ol>
+<li><strong>永久累積要不要再加重「近期」？</strong> 現在扎實一年≈混三年半。若要做到「一年真的抵五年」，可以讓排行榜只看<strong>近三年</strong>（像 Airbnb 只看近 12 個月），但歷史足跡照樣永久看得到。</li>
+<li><strong>戰果用「越大越難加」的算法可以嗎？</strong> 好處是小生意也有分、大生意不會一筆吃掉排行榜；金額本身照樣全公開。</li>
+<li><strong>遊戲正式名稱</strong>：暫稱「信任遊戲」，等教練命名。</li>
+</ol></main></body></html>
